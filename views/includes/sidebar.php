@@ -1,8 +1,8 @@
 <!-- Menú lateral compacto -->
-<div id="sidebar-icons" class="w-16 bg-white shadow-sm flex flex-col items-center py-4" style="transition: width 0.25s ease;">
+<div id="sidebar-icons" class="w-16 shadow-sm flex flex-col items-center py-4" style="transition: width 0.25s ease;">
   <!-- Logo + Toggle -->
   <div class="w-full px-1 mb-8 flex flex-col items-center gap-2">
-    <img src="<?= $baseUrl ?>public/images/logo2.png" alt="Logo" class="w-12 h-auto">
+    <div class="bg-white rounded-xl p-1"><img src="<?= $baseUrl ?>public/images/logo2.png" alt="Logo" class="w-12 h-auto"></div>
     <button id="sidebar-toggle-btn" onclick="toggleSidebar()" title="Colapsar/Expandir menú"
       class="w-10 h-10 rounded-lg flex items-center justify-center bg-gray-100 hover:bg-inventory hover:text-white text-gray-500 transition-colors">
       <i id="sidebar-toggle-icon" class="fas fa-chevron-left text-sm"></i>

@@ -43,14 +43,39 @@
   <style>
     @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
 
-    body { font-family: "Inter", sans-serif; background: #f8fafc; }
+    body { font-family: "Inter", sans-serif; background: #eef2f9; }
 
     .compact-menu { transition: all 0.3s ease; }
-    .compact-menu.active { background-color: #0ea5e9; color: white; }
+    .compact-menu.active { background-color: #2563eb; color: white; }
     .compact-menu.active .menu-icon { color: white; }
 
     .submenu { transition: all 0.3s ease; max-height: 0; overflow: hidden; }
     .submenu.open { max-height: none; }
+
+    /* ── Estilo navy (sidebar + header) ── */
+    #sidebar-icons, #sidebar-menu     { background-color: #0a1642 !important; border-color: #16286b !important; }
+    #sidebar-icons .menu-icon         { color: #9fb0d9 !important; }
+    #sidebar-icons .compact-menu:hover:not(.active) { background-color: #16286b !important; }
+    #sidebar-icons .compact-menu.active .menu-icon  { color: #fff !important; }
+    #sidebar-icons #sidebar-toggle-btn { background-color: #16286b !important; color: #9fb0d9 !important; }
+    #sidebar-menu h3                  { color: #6b82c4 !important; }
+    #sidebar-menu a                   { color: #d5defa !important; border-radius: 8px; margin: 0 8px; }
+    #sidebar-menu a:hover             { background-color: #16286b !important; color: #fff !important; }
+    header.app-header                 { background: #0b1b4d !important; box-shadow: 0 2px 8px rgba(0,0,0,.25) !important; }
+    header.app-header .hdr-title      { color: #fff !important; }
+    header.app-header .hdr-sub        { color: #9fb0d9 !important; }
+    header.app-header .hdr-user       { color: #fff !important; }
+    header.app-header .hdr-icon       { color: #cbd5f5 !important; }
+    header.app-header #theme-toggle   { background-color: rgba(255,255,255,.1) !important; color: #fff !important; }
+    .dark header.app-header           { background: #0b1b4d !important; }
+
+    /* ── KPI cards con gradiente ── */
+    .kpi-card  { position: relative; overflow: hidden; border-radius: 1rem; padding: 1rem; color: #fff; box-shadow: 0 4px 12px rgba(15,23,42,.15); }
+    .kpi-card::after { content: ""; position: absolute; right: -28px; bottom: -34px; width: 110px; height: 110px; border-radius: 50%; background: rgba(255,255,255,.14); }
+    .kpi-label { font-size: .75rem; font-weight: 600; opacity: .92; }
+    .kpi-value { font-size: 1.75rem; font-weight: 700; line-height: 1.2; margin-top: .5rem; }
+    .kpi-sub   { font-size: .7rem; opacity: .85; margin-top: .25rem; }
+    .kpi-icon  { position: absolute; top: .75rem; right: .75rem; width: 2rem; height: 2rem; display: flex; align-items: center; justify-content: center; border-radius: .6rem; background: rgba(255,255,255,.2); font-size: .85rem; }
 
     .metric-card { transition: all 0.3s ease; border-left: 3px solid #0ea5e9; }
     .metric-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(14,165,233,0.15); }
@@ -143,14 +168,14 @@
   <!-- Contenido principal -->
   <div class="flex-1 overflow-auto">
     <!-- Header -->
-    <header class="bg-white shadow-sm">
+    <header class="app-header">
       <div class="px-6 py-4">
         <div class="flex justify-between items-center">
           <div>
-            <h2 class="text-xl font-bold text-dark">
+            <h2 class="text-xl font-bold hdr-title">
               <?= $page_title ?? 'Sistema de Facturación' ?>
             </h2>
-            <p class="text-gray-600 text-sm mt-1">
+            <p class="text-sm mt-1 hdr-sub">
               <?= $page_subtitle ?? 'ChinaBox - Gestión de facturas y clientes' ?>
             </p>
           </div>
@@ -164,7 +189,7 @@
               <a href="<?= $baseUrl ?>clientes/crear" class="bg-success hover:bg-green-600 text-white text-xs font-medium py-1.5 px-3 rounded-lg flex items-center action-btn">
                 <i class="fas fa-user-plus mr-1 text-xs"></i> Cliente
               </a>
-              <a href="<?= $baseUrl ?>servicios/crear" class="bg-warning hover:bg-yellow-600 text-white text-xs font-medium py-1.5 px-3 rounded-lg flex items-center action-btn">
+              <a href="<?= $baseUrl ?>servicios/crear" class="bg-orange-500 hover:bg-orange-600 text-white text-xs font-medium py-1.5 px-3 rounded-lg flex items-center action-btn">
                 <i class="fas fa-cube mr-1 text-xs"></i> Servicio
               </a>
             </div>
@@ -178,7 +203,7 @@
 
             <!-- Notificaciones -->
             <div class="relative">
-              <i class="fas fa-bell text-gray-500"></i>
+              <i class="fas fa-bell hdr-icon"></i>
               <span class="absolute -top-1 -right-1 bg-danger w-3 h-3 flex items-center justify-center rounded-full text-xs text-white"></span>
             </div>
 
@@ -188,14 +213,14 @@
                 <i class="fas fa-user text-inventory text-sm"></i>
               </div>
               <div class="ml-2">
-                <p class="text-sm font-medium text-dark">
+                <p class="text-sm font-medium hdr-user">
                   <?php if($user): ?>
                     <?= trim(($user['first_name']??'') . ' ' . ($user['last_name']??'')) ?: $user['username'] ?>
                   <?php else: ?>
                     Usuario
                   <?php endif; ?>
                 </p>
-                <a href="<?= $baseUrl ?>logout" class="text-xs text-red-500 hover:text-red-700">Cerrar Sesión</a>
+                <a href="<?= $baseUrl ?>logout" class="text-xs text-orange-300 hover:text-orange-200">Cerrar Sesión</a>
               </div>
             </div>
           </div>

@@ -131,7 +131,12 @@ class ConfiguracionController {
             Response::redirect('configuracion/usuarios');
         }
 
-        $this->userModel->delete($id);
+        try {
+            $this->userModel->delete($id);
+        } catch (\PDOException $e) {
+            Flash::error('No se pudo eliminar: el usuario tiene registros asociados. Suspéndelo en su lugar.');
+            Response::redirect('configuracion/usuarios');
+        }
         Flash::success("Usuario eliminado exitosamente");
         Response::redirect('configuracion/usuarios');
     }

@@ -325,7 +325,9 @@
     function resolverMensajeWhatsApp(data) {
         const tipo   = data.servicio.whatsapp_tipo    || 'regular';
         const custom = (data.servicio.whatsapp_mensaje || '').trim();
-        if (tipo === 'solo_foto') return '';
+        const nombreServ = (data.servicio.nombre || '').toUpperCase();
+        const esChinaMaritimo = (nombreServ.includes('CHINA') && nombreServ.includes('MARITIM')) || data.servicio.codigo === 'C2';
+        if (tipo === 'solo_foto' || esChinaMaritimo) return '';
 
         const nombre  = (data.cliente.nombre + ' ' + (data.cliente.apellido || '')).trim();
         const recibo  = data.codigo_factura;

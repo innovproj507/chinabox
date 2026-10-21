@@ -4,24 +4,43 @@ namespace App\Core;
 class Session {
     public static function start() {
         if (session_status() === PHP_SESSION_NONE) {
-            // Configuraciones de seguridad y rendimiento para la sesión
+            // Duración de la sesión (segundos). Configurable con SESSION_LIFETIME en .env (default 12 h).
+            $lifetime = (int) ($_ENV['SESSION_LIFETIME'] ?? $_SERVER['SESSION_LIFETIME'] ?? getenv('SESSION_LIFETIME') ?: 43200);
+
             ini_set('session.cookie_httponly', 1);
             ini_set('session.use_only_cookies', 1);
-            
-            // En Windows/Laragon con HTTPS, necesitamos que la cookie sea segura pero a veces da problemas
-            // con certificados auto-firmados. Por ahora lo dejamos estándar pero forzamos SameSite=Lax.
-            if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') {
-                session_set_cookie_params([
-                    'lifetime' => 0,
+            ini_set('session.gc_maxlifetime', (string) $lifetime);
+
+            // Carpeta propia: evita que el recolector de basura de otras apps (default 24 min) borre las sesiones.
+            $savePath = dirname(__DIR__, 2) . '/storage/sessions';
+            if (!is_dir($savePath)) {
+                @mkdir($savePath, 0775, true);
+            }
+            if (is_dir($savePath) && is_writable($savePath)) {
+                session_save_path($savePath);
+            }
+
+            session_set_cookie_params([
+                'lifetime' => $lifetime,
+                'path' => '/',
+                'domain' => '',
+                'secure' => isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on',
+                'httponly' => true,
+                'samesite' => 'Lax'
+            ]);
+
+            session_start();
+
+            // Sesión deslizante: cada request renueva la cookie por otro período completo.
+            if (!headers_sent() && session_id() !== '') {
+                setcookie(session_name(), session_id(), [
+                    'expires' => time() + $lifetime,
                     'path' => '/',
-                    'domain' => '',
-                    'secure' => true,
+                    'secure' => isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on',
                     'httponly' => true,
                     'samesite' => 'Lax'
                 ]);
             }
-
-            session_start();
         }
     }
 

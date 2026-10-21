@@ -585,7 +585,10 @@ class FacturaController {
             // Nueva condición: Solo foto para códigos O1, O2, O3, O4, O5, O6
             $soloFoto = in_array($servCode, ['O1', 'O2', 'O3', 'O4', 'O5', 'O6']);
 
-            if ($soloFoto) {
+            // Marítimo desde China: solo se envía la imagen, sin mensaje
+            $esChinaMaritimo = ($servCode == 'C2') || (stripos($factura['servicio_nombre'] ?? '', 'CHINA') !== false && stripos($factura['servicio_nombre'] ?? '', 'MARITIM') !== false);
+
+            if ($soloFoto || $esChinaMaritimo) {
                 $msgText = ""; // Solo foto, sin mensaje
             } else if ($esMaritimo) {
                 $msgText = "Hola, {$nombreCliente} 👋\nSu paquete o carga ya está disponible 📦\n\nRecibo: {$factura['codigo_factura']}\nTotal: $" . number_format($factura['total'], 2) . "\n\nPuede pasar a retirarlo cuando lo desee ✅\n📌 Le solicitamos retirar su carga dentro de 7 días hábiles.\nPasado este plazo, se aplicará un cargo por almacenamiento.";

@@ -307,7 +307,10 @@
             $soloFoto = in_array($servCode, ['O1', 'O2', 'O3', 'O4', 'O5', 'O6']);
             $nombreCliente = trim(($cliente['nombre'] ?? '') . ' ' . ($cliente['apellido'] ?? ''));
             
-            if ($soloFoto) {
+            // Marítimo desde China: solo se envía la imagen, sin mensaje
+            $esChinaMaritimo = ($servCode == 'C2') || (stripos($servNombre, 'CHINA') !== false && stripos($servNombre, 'MARITIM') !== false);
+
+            if ($soloFoto || $esChinaMaritimo) {
                 $msgTemplate = "";
             } else if ($esMaritimo) {
                 $msgTemplate = "Hola, *{$nombreCliente}* 👋\nSu carga Maritima desde China ya está disponible 📦\n\n*Recibo:* *{$factura['codigo_factura']}*\n*Total:* *{$factura['total']}*\n\n🔴 Por favor envíenos su pago en los siguientes 5 días . 🔴\n\nPronto le notificaremos detalles sobre la entrega.";

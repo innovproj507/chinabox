@@ -159,7 +159,7 @@
                         <td width="15%" class="borde-inferior">MONTO</td>
                     </tr>
                     <tr>
-                         <td colspan="2" class="borde-derecho" style="vertical-align: top; height: 1.5in; padding: 0;">
+                         <td colspan="2" class="borde-derecho" style="vertical-align: top; height: 1.3in; padding: 0;">
                             <table width="100%" style="border-collapse: collapse;">
                                 <tr>
                                      <td class="centrado" height="1.2in" style="vertical-align: top; padding: 5px; border:none; font-family: Calibri;">
@@ -177,22 +177,38 @@
                                 <?php endif; ?>
                             </table>
                          </td>
-                        <td class="borde-derecho centrado" style="vertical-align: top; height: 1.5in; font-family: Calibri;">
+                        <td class="borde-derecho centrado" style="vertical-align: top; height: 1.3in; font-family: Calibri;">
                             <?php foreach($detalles as $it): ?>
                                 <?= $it['cantidad'] ?><br>
                             <?php endforeach; ?>
                         </td>
-                        <td class="borde-derecho centrado" style="vertical-align: top; height: 1.5in; font-family: Calibri;">
+                        <td class="borde-derecho centrado" style="vertical-align: top; height: 1.3in; font-family: Calibri;">
                             <?php foreach($detalles as $it): ?>
                                 <?= number_format($it['precio_unitario'], 2) ?><br> 
                             <?php endforeach; ?>
                         </td>
-                        <td class="centrado" style="vertical-align: top; height: 1.5in; font-family: Calibri;">
+                        <td class="centrado" style="vertical-align: top; height: 1.3in; font-family: Calibri;">
                             <?php foreach($detalles as $it): ?>
                                 <?= number_format($it['subtotal'], 2) ?><br>
                             <?php endforeach; ?>
                         </td>
                     </tr>
+                    <?php if (($factura['descuento'] ?? 0) > 0): ?>
+                    <tr style="font-size: 8pt;">
+                        <td colspan="2" class="borde-derecho"></td>
+                        <td class="borde-derecho"></td>
+                        <td class="borde-derecho centrado" style="height: 0.17in;">DESCUENTO</td>
+                        <td class="centrado">-<?= number_format($factura['descuento'], 2) ?></td>
+                    </tr>
+                    <?php endif; ?>
+                    <?php if (($factura['impuestos'] ?? 0) > 0): ?>
+                    <tr style="font-size: 8pt;">
+                        <td colspan="2" class="borde-derecho"></td>
+                        <td class="borde-derecho"></td>
+                        <td class="borde-derecho centrado" style="height: 0.17in;">ITBMS</td>
+                        <td class="centrado"><?= number_format($factura['impuestos'], 2) ?></td>
+                    </tr>
+                    <?php endif; ?>
                 </table>		
                 </td>
             

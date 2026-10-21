@@ -79,6 +79,13 @@
                                 <a href="<?= $baseUrl ?>configuracion/usuarios/<?= $u['id'] ?>/editar" class="text-indigo-600 hover:text-indigo-900 bg-indigo-50 hover:bg-indigo-100 p-2 rounded-lg transition-colors">
                                     <i class="far fa-edit"></i>
                                 </a>
+                                <?php if ($u['id'] != ($user['id'] ?? null)): ?>
+                                <form method="POST" action="<?= $baseUrl ?>configuracion/usuarios/<?= $u['id'] ?>/eliminar" class="inline-block ml-1 form-eliminar-usuario" data-username="<?= htmlspecialchars($u['username']) ?>">
+                                    <button type="submit" title="Eliminar usuario" class="text-red-600 hover:text-red-900 bg-red-50 hover:bg-red-100 p-2 rounded-lg transition-colors">
+                                        <i class="far fa-trash-alt"></i>
+                                    </button>
+                                </form>
+                                <?php endif; ?>
                             </td>
                         </tr>
                         <?php endforeach; ?>
@@ -88,3 +95,20 @@
         </div>
     </div>
 </div>
+
+<script>
+document.querySelectorAll('.form-eliminar-usuario').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        Swal.fire({
+            title: '¿Eliminar usuario?',
+            text: 'Se eliminará la cuenta "' + form.dataset.username + '". Esta acción no se puede deshacer.',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#dc2626',
+            confirmButtonText: 'Sí, eliminar',
+            cancelButtonText: 'Cancelar'
+        }).then(function (r) { if (r.isConfirmed) form.submit(); });
+    });
+});
+</script>

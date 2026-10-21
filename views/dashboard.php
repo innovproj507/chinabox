@@ -15,58 +15,62 @@
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
 
         <!-- Hoy: monto -->
-        <div class="bg-white rounded-xl border-l-4 border-blue-500 shadow-sm p-4">
-            <p class="text-xs text-gray-500 font-medium uppercase tracking-wide">Facturado Hoy</p>
-            <p class="text-xl font-bold text-gray-900 mt-1">$<?= number_format($ventas_hoy['total'], 2) ?></p>
-            <p class="text-xs text-gray-400 mt-1"><i class="fas fa-file-invoice mr-1"></i><?= $ventas_hoy['cantidad'] ?> factura(s)</p>
+        <div class="kpi-card bg-gradient-to-br from-blue-600 to-indigo-500">
+            <i class="fas fa-file-invoice kpi-icon"></i>
+            <p class="kpi-label">Facturado Hoy</p>
+            <p class="kpi-value">$<?= number_format($ventas_hoy['total'], 2) ?></p>
+            <p class="kpi-sub"><?= $ventas_hoy['cantidad'] ?> factura(s)</p>
         </div>
 
         <!-- Mes actual: monto -->
-        <div class="bg-white rounded-xl border-l-4 border-indigo-500 shadow-sm p-4">
-            <p class="text-xs text-gray-500 font-medium uppercase tracking-wide"><?= $mesLabel ?></p>
-            <p class="text-xl font-bold text-gray-900 mt-1">$<?= number_format($ventas_mes['total'], 2) ?></p>
-            <p class="text-xs text-gray-400 mt-1"><i class="fas fa-file-invoice mr-1"></i><?= $ventas_mes['cantidad'] ?> factura(s)</p>
+        <div class="kpi-card bg-gradient-to-br from-emerald-600 to-green-500">
+            <i class="fas fa-chart-column kpi-icon"></i>
+            <p class="kpi-label"><?= $mesLabel ?></p>
+            <p class="kpi-value">$<?= number_format($ventas_mes['total'], 2) ?></p>
+            <p class="kpi-sub"><?= $ventas_mes['cantidad'] ?> factura(s)</p>
         </div>
 
         <!-- Variación vs mes anterior -->
-        <div class="bg-white rounded-xl border-l-4 <?= $variacion_pct === null ? 'border-gray-300' : ($variacion_pct >= 0 ? 'border-green-500' : 'border-red-400') ?> shadow-sm p-4">
-            <p class="text-xs text-gray-500 font-medium uppercase tracking-wide">vs <?= $mesAntLabel ?></p>
+        <div class="kpi-card bg-gradient-to-br <?= $variacion_pct === null ? 'from-slate-500 to-slate-400' : ($variacion_pct >= 0 ? 'from-teal-600 to-cyan-500' : 'from-rose-600 to-red-500') ?>">
+            <i class="fas <?= ($variacion_pct ?? 0) >= 0 ? 'fa-arrow-trend-up' : 'fa-arrow-trend-down' ?> kpi-icon"></i>
+            <p class="kpi-label">vs <?= $mesAntLabel ?></p>
             <?php if ($variacion_pct === null): ?>
-                <p class="text-xl font-bold text-gray-400 mt-1">—</p>
-                <p class="text-xs text-gray-400 mt-1">Sin datos anteriores</p>
+                <p class="kpi-value">—</p>
+                <p class="kpi-sub">Sin datos anteriores</p>
             <?php else: ?>
-                <p class="text-xl font-bold mt-1 <?= $variacion_pct >= 0 ? 'text-green-600' : 'text-red-500' ?>">
-                    <?= $variacion_pct >= 0 ? '+' : '' ?><?= $variacion_pct ?>%
-                </p>
-                <p class="text-xs text-gray-400 mt-1">$<?= number_format($ventas_mes_anterior['total'], 2) ?> mes ant.</p>
+                <p class="kpi-value"><?= $variacion_pct >= 0 ? '+' : '' ?><?= $variacion_pct ?>%</p>
+                <p class="kpi-sub">$<?= number_format($ventas_mes_anterior['total'], 2) ?> mes ant.</p>
             <?php endif; ?>
         </div>
 
         <!-- Pendientes -->
-        <div class="bg-white rounded-xl border-l-4 border-yellow-400 shadow-sm p-4">
-            <p class="text-xs text-gray-500 font-medium uppercase tracking-wide">Pendientes</p>
-            <p class="text-xl font-bold text-gray-900 mt-1"><?= $facturas_pendientes ?></p>
-            <p class="text-xs text-gray-400 mt-1"><i class="fas fa-clock mr-1"></i>Por cobrar</p>
+        <div class="kpi-card bg-gradient-to-br from-orange-500 to-amber-400">
+            <i class="fas fa-clock kpi-icon"></i>
+            <p class="kpi-label">Pendientes</p>
+            <p class="kpi-value"><?= $facturas_pendientes ?></p>
+            <p class="kpi-sub">Por cobrar</p>
         </div>
 
         <!-- Clientes activos -->
-        <div class="bg-white rounded-xl border-l-4 border-green-500 shadow-sm p-4">
-            <p class="text-xs text-gray-500 font-medium uppercase tracking-wide">Clientes Activos</p>
-            <p class="text-xl font-bold text-gray-900 mt-1"><?= $total_clientes ?></p>
-            <p class="text-xs text-gray-400 mt-1"><i class="fas fa-users mr-1"></i>Registrados</p>
+        <div class="kpi-card bg-gradient-to-br from-pink-600 to-rose-400">
+            <i class="fas fa-users kpi-icon"></i>
+            <p class="kpi-label">Clientes Activos</p>
+            <p class="kpi-value"><?= $total_clientes ?></p>
+            <p class="kpi-sub">Registrados</p>
         </div>
 
         <!-- Total histórico -->
-        <div class="bg-white rounded-xl border-l-4 border-purple-500 shadow-sm p-4">
-            <p class="text-xs text-gray-500 font-medium uppercase tracking-wide">Total Histórico</p>
-            <p class="text-xl font-bold text-gray-900 mt-1">$<?= $ingresos_totales ?></p>
-            <p class="text-xs text-gray-400 mt-1"><i class="fas fa-file-invoice mr-1"></i><?= $total_facturas ?> facturas</p>
+        <div class="kpi-card bg-gradient-to-br from-violet-600 to-purple-500">
+            <i class="fas fa-vault kpi-icon"></i>
+            <p class="kpi-label">Total Histórico</p>
+            <p class="kpi-value">$<?= $ingresos_totales ?></p>
+            <p class="kpi-sub"><?= $total_facturas ?> facturas</p>
         </div>
     </div>
 
     <!-- ── FILA 2: Últimos 7 días (barras simples) ── -->
     <?php if (!empty($ultimos_7dias)): ?>
-    <div class="bg-white rounded-xl shadow-sm p-5">
+    <div class="bg-white rounded-2xl shadow-sm p-5">
         <h3 class="text-sm font-bold text-gray-700 uppercase tracking-wide mb-4"><i class="fas fa-chart-bar mr-2 text-indigo-400"></i>Facturación — Últimos 7 días</h3>
         <?php
             $maxTotal = max(array_column($ultimos_7dias, 'total')) ?: 1;
@@ -98,7 +102,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
         <!-- Top 5 Clientes -->
-        <div class="lg:col-span-2 bg-white rounded-xl shadow-sm overflow-hidden">
+        <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm overflow-hidden">
             <div class="px-5 py-4 border-b border-gray-100 flex justify-between items-center">
                 <h3 class="text-sm font-bold text-gray-700 uppercase tracking-wide"><i class="fas fa-trophy mr-2 text-yellow-400"></i>Top Clientes (histórico)</h3>
                 <a href="<?= $baseUrl ?>clientes" class="text-xs text-inventory hover:underline">Ver todos <i class="fas fa-arrow-right ml-1"></i></a>
@@ -129,7 +133,7 @@
         </div>
 
         <!-- Ventas por servicio (mes actual) -->
-        <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+        <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
             <div class="px-5 py-4 border-b border-gray-100">
                 <h3 class="text-sm font-bold text-gray-700 uppercase tracking-wide"><i class="fas fa-concierge-bell mr-2 text-green-400"></i>Por Servicio — <?= $mesLabel ?></h3>
             </div>
@@ -162,7 +166,7 @@
     </div>
 
     <!-- ── FILA 4: Facturas recientes ── -->
-    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+    <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
         <div class="px-5 py-4 border-b border-gray-100 flex justify-between items-center">
             <h3 class="text-sm font-bold text-gray-700 uppercase tracking-wide"><i class="fas fa-history mr-2 text-gray-400"></i>Facturas Recientes</h3>
             <a href="<?= $baseUrl ?>facturas" class="text-xs text-inventory hover:underline">Ver todas <i class="fas fa-arrow-right ml-1"></i></a>

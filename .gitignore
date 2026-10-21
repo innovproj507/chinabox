@@ -25,3 +25,6 @@ desktop.ini
 
 # Binarios locales de impresión (dependen de la máquina)
 /bin/
+
+# Sesiones PHP
+/storage/

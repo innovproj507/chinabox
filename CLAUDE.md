@@ -13,6 +13,7 @@ The user auth table (`auth_user`) and its `pbkdf2_sha256` password hashes indica
 - PHP 8.2+, MySQL, served via Laragon on Windows (local dev URL configured in `.env` as `APP_URL`, e.g. `https://chinabox.test/`).
 - Dependencies are managed with Composer (`composer install`). Key libraries: `vlucas/phpdotenv`, `dompdf/dompdf` (PDF generation), `phpoffice/phpspreadsheet` (Excel export).
 - Config lives in `.env` (DB credentials, `APP_URL`, `APP_ENV`, and Windows-specific direct-print settings `DIRECT_PRINT_ENABLED` / `PRINTER_NAME`).
+- The repo has no `.env.example`, README, or SQL schema/migration files: the database schema exists only in the live MySQL DB, so inspect the DB directly (not the repo) to learn table/column definitions.
 - No test suite, linter, or build tooling is configured — there are no `phpunit`, `composer test`, or `npm` scripts to run. Verify changes by exercising routes directly in the browser against the local Laragon vhost.
 - `get_invoice.php` is a standalone debug script (run via `php get_invoice.php`) that prints the latest invoice ID directly from the DB, bypassing the app.
 
