@@ -140,13 +140,13 @@
         const custom  = (data.servicio.whatsapp_mensaje || '').trim();
         const nombreServ = (data.servicio.nombre || '').toUpperCase();
         const esChinaMaritimo = (nombreServ.includes('CHINA') && nombreServ.includes('MARITIM')) || data.servicio.codigo === 'C2';
-        if (tipo === 'solo_foto' || esChinaMaritimo) return '';
+        if (tipo === 'solo_foto') return '';
 
         const nombre  = (data.cliente.nombre + ' ' + (data.cliente.apellido || '')).trim();
         const recibo  = data.codigo_factura;
         const total   = '$' + parseFloat(data.total).toFixed(2);
 
-        const plantilla = custom || (tipo === 'maritimo'
+        const plantilla = custom || (tipo === 'maritimo' && !esChinaMaritimo
             ? `Hola, *{nombre}* 👋\nSu carga Maritima desde China ya está disponible 📦\n\n*Recibo:* *{recibo}*\n*Total:* *{total}*\n\n🔴 Por favor envíenos su pago en los siguientes 5 días . 🔴\nPronto le notificaremos detalles sobre la entrega.`
             : `Hola, *{nombre}* 👋\nSu paquete ya está disponible en nuestras oficinas.\n\n• *Recibo Nº:* *{recibo}*\n• *Total:* *{total}*\n\nPuede pasar a retirarlo cuando lo desee ✅`);
 
