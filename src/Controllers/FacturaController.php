@@ -172,6 +172,8 @@ class FacturaController {
                     'factura_id'     => $facturaId,
                     'codigo_factura' => $codigo_factura,
                     'total'          => $total,
+                    'impuestos'      => $impuestos,
+                    'descuento'      => $descuento,
                     'fecha_emision'  => date('Y-m-d H:i:s'),
                     'observaciones'  => $nota,
                     'cliente' => [
@@ -496,6 +498,8 @@ class FacturaController {
             'factura_id'     => $factura['id_factura'],
             'codigo_factura' => $factura['codigo_factura'],
             'total'          => $factura['total'],
+            'impuestos'      => $factura['impuestos'] ?? 0,
+            'descuento'      => $factura['descuento'] ?? 0,
             'fecha_emision'  => $factura['fecha_emision'],
             'observaciones'  => $factura['observaciones'] ?? '',
             'cliente' => [

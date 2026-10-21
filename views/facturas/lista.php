@@ -179,7 +179,10 @@
                 <td style="font-weight:bold;border-bottom:0.1pt solid #eee;">${parseFloat(d.subtotal).toFixed(2)}</td>
             </tr>`;
         });
-        const emptyCount = Math.max(0, totalRows - data.detalles.length);
+        const extras = [];
+        if (parseFloat(data.descuento) > 0) extras.push(['DESCUENTO', '-' + parseFloat(data.descuento).toFixed(2)]);
+        if (parseFloat(data.impuestos) > 0) extras.push(['ITBMS', parseFloat(data.impuestos).toFixed(2)]);
+        const emptyCount = Math.max(0, totalRows - data.detalles.length - extras.length);
         for (let i = 0; i < emptyCount; i++) {
             const isLast = (i === emptyCount - 1);
             itemsHTML += `<tr style="height:22px;">
@@ -191,6 +194,14 @@
                 <td></td>
             </tr>`;
         }
+        extras.forEach(([label, valor]) => {
+            itemsHTML += `<tr style="height:22px;">
+                <td style="border-right:1px solid black;"></td>
+                <td style="border-right:1px solid black;"></td>
+                <td style="border-right:1px solid black;font-weight:bold;font-size:10px;">${label}</td>
+                <td style="font-weight:bold;">${valor}</td>
+            </tr>`;
+        });
 
         return `<div style="padding:40px;background-color:#ffffff;color-scheme:light;">
             <div style="width:19.5cm;background:#ffffff;border:1px solid black;font-family:Arial,sans-serif;color:#000000;line-height:1.2;box-sizing:border-box;">

@@ -239,7 +239,10 @@
                     <?php 
                     $num_items = count($detalles);
                     $total_rows_needed = 9;
-                    $empty = max(0, $total_rows_needed - $num_items);
+                    $extras = [];
+                    if (($factura['descuento'] ?? 0) > 0) $extras[] = ['DESCUENTO', '-' . number_format($factura['descuento'], 2)];
+                    if (($factura['impuestos'] ?? 0) > 0) $extras[] = ['ITBMS', number_format($factura['impuestos'], 2)];
+                    $empty = max(0, $total_rows_needed - $num_items - count($extras));
                     for ($i = 0; $i < $empty; $i++): 
                         $isLast = ($i === $empty - 1);
                     ?>
@@ -254,6 +257,14 @@
                         <td style="color: #000000;"></td>
                     </tr>
                     <?php endfor; ?>
+                    <?php foreach ($extras as [$etiqueta, $valor]): ?>
+                    <tr style="height: 22px;">
+                        <td style="border-right: 1px solid black; color: #000000;"></td>
+                        <td style="border-right: 1px solid black; color: #000000;"></td>
+                        <td style="border-right: 1px solid black; font-weight: bold; font-size: 10px; color: #000000;"><?= $etiqueta ?></td>
+                        <td style="font-weight: bold; color: #000000;"><?= $valor ?></td>
+                    </tr>
+                    <?php endforeach; ?>
                 </tbody>
                 <tfoot>
                     <tr style="height: 45px; border-top: 1px solid black;">
