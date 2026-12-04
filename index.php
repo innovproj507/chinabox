@@ -7,7 +7,10 @@ $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
 $dotenv->load();
 
 // Iniciar sesión
-\App\Core\Session::start();
+// (la API JSON /api/* es sin estado: no necesita cookie de sesión)
+if (strpos((string) parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/api/') !== 0) {
+    \App\Core\Session::start();
+}
 
 // Configurar y ejecutar enrutador
 $router = new \App\Core\Router();

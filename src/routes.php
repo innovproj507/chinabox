@@ -62,3 +62,42 @@ $router->post('/configuracion/usuarios/{id}/eliminar', 'ConfiguracionController'
 $router->post('/configuracion/usuarios/{id}/toggle', 'ConfiguracionController', 'usuarioToggle');
 
 $router->get('/configuracion/roles', 'ConfiguracionController', 'roles');
+
+
+// ── API JSON (consumida por la web; requiere cabecera X-Api-Key) ──────────
+// Las rutas más específicas van antes que las que capturan {param}.
+$router->post('/api/auth/login', 'Api\AuthApiController', 'login');
+
+$router->get('/api/clientes', 'Api\ClientesApiController', 'lista');
+$router->post('/api/clientes', 'Api\ClientesApiController', 'crear');
+$router->post('/api/clientes/login', 'Api\ClientesApiController', 'login');
+$router->get('/api/clientes/{ref}', 'Api\ClientesApiController', 'ver');
+$router->get('/api/clientes/{ref}/paquetes', 'Api\ClientesApiController', 'paquetes');
+$router->post('/api/clientes/{ref}/actualizar', 'Api\ClientesApiController', 'actualizar');
+$router->post('/api/clientes/{ref}/eliminar', 'Api\ClientesApiController', 'eliminar');
+
+$router->get('/api/paquetes', 'Api\PaquetesApiController', 'lista');
+$router->post('/api/paquetes', 'Api\PaquetesApiController', 'crear');
+$router->get('/api/paquetes/detalle/{id}', 'Api\PaquetesApiController', 'detalle');
+$router->get('/api/paquetes/{codigo}', 'Api\PaquetesApiController', 'porTracking');
+$router->post('/api/paquetes/{id}', 'Api\PaquetesApiController', 'actualizar');
+$router->post('/api/paquetes/{id}/estado', 'Api\PaquetesApiController', 'estado');
+$router->post('/api/paquetes/{id}/eliminar', 'Api\PaquetesApiController', 'eliminar');
+
+$router->get('/api/sucursales', 'Api\CatalogoApiController', 'sucursales');
+$router->get('/api/sucursales/activas', 'Api\CatalogoApiController', 'sucursalesActivas');
+$router->post('/api/sucursales', 'Api\CatalogoApiController', 'sucursalCrear');
+$router->post('/api/sucursales/{id}', 'Api\CatalogoApiController', 'sucursalActualizar');
+$router->post('/api/sucursales/{id}/eliminar', 'Api\CatalogoApiController', 'sucursalEliminar');
+
+$router->get('/api/tarifas', 'Api\CatalogoApiController', 'tarifas');
+$router->get('/api/tarifas/activas', 'Api\CatalogoApiController', 'tarifasActivas');
+$router->post('/api/tarifas', 'Api\CatalogoApiController', 'tarifaCrear');
+$router->post('/api/tarifas/{id}', 'Api\CatalogoApiController', 'tarifaActualizar');
+$router->post('/api/tarifas/{id}/eliminar', 'Api\CatalogoApiController', 'tarifaEliminar');
+
+$router->post('/api/casillero', 'Api\SolicitudesApiController', 'casilleroCrear');
+$router->get('/api/casillero/{codigo}', 'Api\SolicitudesApiController', 'casilleroVer');
+$router->post('/api/casillero/{codigo}/actualizar', 'Api\SolicitudesApiController', 'casilleroActualizar');
+$router->post('/api/cotizaciones', 'Api\SolicitudesApiController', 'cotizacionCrear');
+$router->get('/api/cotizaciones/resumen', 'Api\SolicitudesApiController', 'cotizacionesResumen');

@@ -9,6 +9,7 @@ class Session {
 
             ini_set('session.cookie_httponly', 1);
             ini_set('session.use_only_cookies', 1);
+            ini_set('session.use_strict_mode', 1); // rechaza IDs de sesión no emitidos por el servidor (fijación de sesión)
             ini_set('session.gc_maxlifetime', (string) $lifetime);
 
             // Carpeta propia: evita que el recolector de basura de otras apps (default 24 min) borre las sesiones.

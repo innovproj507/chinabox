@@ -23,7 +23,7 @@ class Auth {
         }
     }
 
-    private static function verifyDjangoPassword(string $password, string $hash): bool {
+    public static function verifyDjangoPassword(string $password, string $hash): bool {
         // Formato Django: pbkdf2_sha256$iterations$salt$hash
         $parts = explode('$', $hash);
         if (count($parts) !== 4 || $parts[0] !== 'pbkdf2_sha256') {

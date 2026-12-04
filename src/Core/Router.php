@@ -53,6 +53,11 @@ class Router {
 
         // 404 No encontrado
         http_response_code(404);
+        if (strpos($uri, '/api/') === 0) {
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode(['error' => 'Ruta no encontrada']);
+            exit;
+        }
         echo "404 - Página no encontrada ($uri)";
         exit;
     }

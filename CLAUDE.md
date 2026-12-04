@@ -39,3 +39,18 @@ Custom, dependency-free MVC framework (no Laravel/Symfony) under `App\` (PSR-4 �
 - **WhatsApp integration** (`FacturaController::abrirApp`): shells out to a local WhatsApp desktop executable (path from system config) or the `whatsapp://` URI scheme, with message text branched by service type (`esMaritimo`, `soloFoto` service codes `O1`-`O6`). Phone numbers are normalized to Panama's `507` prefix.
 - **Excel export** (`FacturaController::exportar`, and similar in `ClienteController`): builds an `.xlsx` in a temp file via PhpSpreadsheet and streams it, rather than writing directly to output — keep this pattern (`tempnam` + `readfile` + `unlink`) for consistency and to avoid corrupt downloads from stray output buffering.
 - **`.phpbk` files** (e.g. `FacturaController.phpbk`, `routes.phpbk`, several views) are manual backups left in place next to their live counterparts — not part of the autoloaded/executed app. Don't treat them as dead code to silently delete without confirming with the user, but also don't edit them expecting effect.
+
+## API JSON para la web (`/api/*`)
+
+La web pública (`web_chinabox`, vía su `ApiClient`) consume esta API en lugar de acceder a la BD.
+
+- **Código**: `src/Controllers/Api/` (`ApiBase` + un controlador por área). Rutas al final de [src/routes.php](src/routes.php); las específicas van antes que las `{param}`.
+- **Autenticación**: cabecera `X-Api-Key` comparada con `CHINABOX_API_KEY` del `.env` (si no está definida, la API rechaza todo). Debe coincidir con `CHINABOX_API_KEY` en el `.env` de la web.
+- **Formato**: JSON plano sin envoltorio; errores `{"error": "..."}` con su código HTTP. Las peticiones `/api/*` no inician sesión (ver `index.php`).
+- **Esquema**: `database/001_api_tables.sql` crea `tbl_sucursales`, `tbl_tarifas`, `tbl_paquetes`, `tbl_paquete_historial`, `tbl_casillero_solicitudes`, `tbl_cotizaciones` y agrega `tbl_clientes.password_hash`. Aplicarlo UNA vez por base (hacer `mysqldump` antes en producción).
+- **Clientes**: `{ref}` acepta id numérico, código o correo. Los registrados desde la web reciben código `CBW####` (los `CBX####` los asigna el personal). `eliminar` es baja lógica (`inactivo`) porque tienen facturas. `password_hash` nunca se devuelve.
+- **Staff**: `POST /api/auth/login` valida contra `auth_user` (pbkdf2 Django) por usuario o correo.
+- **Límite de intentos**: los logins (`/auth/login`, `/clientes/login`) se bloquean con 429 tras 5 fallos por usuario o 20 por IP en 15 min (`tbl_api_intentos`, `database/002_api_seguridad.sql`). La web reenvía la IP del visitante en el campo `ip` del cuerpo.
+- **Roles del staff**: `/auth/login` devuelve `rol`: `is_superuser` → `admin`, `is_staff` → `operator`, otro → `null` (la web les niega el panel).
+- **Restringir origen**: `API_ALLOWED_IPS` (lista separada por comas) limita qué IPs pueden llamar a la API; vacío = sin restricción. Recomendado en producción con la IP del servidor de la web.
+- **Sin BD en la web**: `web_chinabox` no tiene base de datos propia; sesiones en archivos y traducciones en `app/lang/*.php`.
