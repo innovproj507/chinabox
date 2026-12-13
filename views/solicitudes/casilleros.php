@@ -7,7 +7,7 @@ $color = ['aprobada' => 'bg-green-100 text-green-800', 'rechazada' => 'bg-red-10
     <div class="bg-white rounded-xl shadow-sm border border-gray-100">
         <div class="p-6 border-b border-gray-200 bg-gray-50">
             <h3 class="text-lg font-bold text-gray-800"><i class="fas fa-inbox text-inventory mr-2"></i>Solicitudes de casillero</h3>
-            <p class="text-xs text-gray-500 mt-1">Los archivos adjuntos se guardan en el servidor de la web; aquí se muestra su ruta.</p>
+            <p class="text-xs text-gray-500 mt-1">Pulse «Ver» para revisar los datos y los documentos adjuntos.</p>
         </div>
         <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-gray-200">
@@ -39,14 +39,17 @@ $color = ['aprobada' => 'bg-green-100 text-green-800', 'rechazada' => 'bg-red-10
                         </td>
                         <td class="px-6 py-4 text-sm text-gray-600 max-w-xs break-all">
                             <div><?= Form::e($f['direccion'] ?: '—') ?></div>
-                            <?php if ($f['cedula_url']): ?><div class="text-xs text-gray-500">Cédula: <?= Form::e($f['cedula_url']) ?></div><?php endif; ?>
-                            <?php if ($f['pdf_url']): ?><div class="text-xs text-gray-500">PDF: <?= Form::e($f['pdf_url']) ?></div><?php endif; ?>
+                            <div class="text-xs mt-1 space-x-3">
+                                <?php if ($f['cedula_url']): ?><a class="text-inventory hover:underline" target="_blank" href="<?= $baseUrl ?>solicitudes/casillero/<?= (int) $f['id'] ?>/archivo/cedula"><i class="fas fa-id-card mr-1"></i>Cédula</a><?php endif; ?>
+                                <?php if ($f['pdf_url']): ?><a class="text-inventory hover:underline" target="_blank" href="<?= $baseUrl ?>solicitudes/casillero/<?= (int) $f['id'] ?>/archivo/pdf"><i class="fas fa-file-pdf mr-1"></i>PDF</a><?php endif; ?>
+                            </div>
                         </td>
                         <td class="px-6 py-4 text-center">
                             <span class="px-2 py-1 text-xs font-semibold rounded-full <?= $color[$f['estado']] ?? 'bg-yellow-100 text-yellow-800' ?>"><?= Form::e(ucfirst($f['estado'])) ?></span>
                         </td>
                         <td class="px-6 py-4 text-sm text-gray-600 whitespace-nowrap"><?= date('d/m/Y H:i', strtotime($f['created_at'])) ?></td>
                         <td class="px-6 py-4 text-right whitespace-nowrap">
+                            <a href="<?= $baseUrl ?>solicitudes/casillero/<?= (int) $f['id'] ?>" class="inline-block px-3 py-1.5 text-xs font-semibold rounded-md border border-gray-300 text-gray-700 hover:bg-gray-100">Ver</a>
                             <?php if ($f['estado'] === 'pendiente'): ?>
                             <a href="<?= $baseUrl ?>solicitudes/casillero/<?= (int) $f['id'] ?>" class="inline-block px-3 py-1.5 text-xs font-semibold rounded-md bg-green-600 text-white hover:bg-green-700">Aprobar</a>
                             <form method="post" action="<?= $baseUrl ?>solicitudes/casillero/<?= (int) $f['id'] ?>/resolver" class="inline" onsubmit="return confirm('¿Rechazar esta solicitud?')">

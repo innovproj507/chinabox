@@ -78,6 +78,7 @@ $router->get('/solicitudes/cotizaciones', 'SolicitudController', 'cotizaciones')
 $router->get('/solicitudes/casillero/{id}', 'SolicitudController', 'revisar');
 $router->post('/solicitudes/casillero/{id}', 'SolicitudController', 'revisar');
 $router->post('/solicitudes/casillero/{id}/resolver', 'SolicitudController', 'resolver');
+$router->get('/solicitudes/casillero/{id}/archivo/{tipo}', 'SolicitudController', 'archivo');
 
 // Configuracion
 $router->get('/configuracion', 'ConfiguracionController', 'sistema');

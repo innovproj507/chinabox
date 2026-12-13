@@ -9,6 +9,7 @@ use App\Core\Paginator;
 use App\Core\Request;
 use App\Core\Response;
 use App\Core\View;
+use App\Core\ArchivoWeb;
 use App\Models\CasilleroSolicitudModel;
 use App\Models\ClienteModel;
 use App\Models\CotizacionModel;
@@ -32,10 +33,14 @@ class SolicitudController {
         $this->listar(new CotizacionModel(), 'solicitudes/cotizaciones');
     }
 
-    /** GET: datos del cliente que se va a crear. POST: aprueba y lo crea. */
+    /** GET: detalle con adjuntos (y, si está pendiente, los datos del cliente a crear). POST: aprueba. */
     public function revisar($id) {
         $solicitudes = new CasilleroSolicitudModel();
-        $solicitud = $this->pendiente($solicitudes, (int) $id);
+        $solicitud = Request::isPost() ? $this->pendiente($solicitudes, (int) $id) : $solicitudes->find((int) $id);
+        if (!$solicitud) {
+            Flash::error('Esa solicitud no existe.');
+            Response::redirect('solicitudes/casillero');
+        }
         $clientes = new ClienteModel();
         $sugerido = $solicitudes->codigoSugerido($solicitud['cedula'], $solicitud['celular']);
         $errores = [];
@@ -89,6 +94,8 @@ class SolicitudController {
         }
 
         View::render('solicitudes/aprobar', [
+            'adjuntos' => $this->adjuntos($solicitud),
+            'pendiente' => $solicitud['estado'] === 'pendiente',
             'solicitud' => $solicitud,
             'valores' => $valores,
             'errores' => $errores,
@@ -110,6 +117,38 @@ class SolicitudController {
             Flash::success('Solicitud ' . $estado . '.');
         }
         Response::redirect('solicitudes/casillero');
+    }
+
+    /** GET: muestra un adjunto de la solicitud, pidiéndolo al servidor de la web. */
+    public function archivo($id, $tipo) {
+        $solicitud = (new CasilleroSolicitudModel())->find((int) $id);
+        $nombre = $solicitud ? ($this->adjuntos($solicitud)[$tipo] ?? null) : null;
+        if (!$nombre) {
+            Flash::error('Esa solicitud no tiene ese archivo.');
+            Response::redirect('solicitudes/casillero');
+        }
+        session_write_close();
+
+        $archivo = (new ArchivoWeb())->obtener($nombre);
+        if (!$archivo) {
+            http_response_code(502);
+            header('Content-Type: text/plain; charset=utf-8');
+            exit('No se pudo obtener el archivo desde la web.');
+        }
+        header('Content-Type: ' . $archivo['tipo']);
+        header('Content-Disposition: inline; filename="' . $nombre . '"');
+        header('X-Content-Type-Options: nosniff');
+        header('Cache-Control: private, no-store');
+        echo $archivo['contenido'];
+        exit;
+    }
+
+    /** Nombres de los adjuntos (la base guarda rutas del servidor de la web). */
+    private function adjuntos(array $solicitud): array {
+        return array_filter([
+            'cedula' => basename((string) $solicitud['cedula_url']),
+            'pdf' => basename((string) $solicitud['pdf_url']),
+        ]);
     }
 
     private function pendiente(CasilleroSolicitudModel $solicitudes, int $id): array {
