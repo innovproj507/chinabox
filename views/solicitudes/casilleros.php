@@ -40,8 +40,8 @@ $color = ['aprobada' => 'bg-green-100 text-green-800', 'rechazada' => 'bg-red-10
                         <td class="px-6 py-4 text-sm text-gray-600 max-w-xs break-all">
                             <div><?= Form::e($f['direccion'] ?: '—') ?></div>
                             <div class="text-xs mt-1 space-x-3">
-                                <?php if ($f['cedula_url']): ?><a class="text-inventory hover:underline" target="_blank" href="<?= $baseUrl ?>solicitudes/casillero/<?= (int) $f['id'] ?>/archivo/cedula"><i class="fas fa-id-card mr-1"></i>Cédula</a><?php endif; ?>
-                                <?php if ($f['pdf_url']): ?><a class="text-inventory hover:underline" target="_blank" href="<?= $baseUrl ?>solicitudes/casillero/<?= (int) $f['id'] ?>/archivo/pdf"><i class="fas fa-file-pdf mr-1"></i>PDF</a><?php endif; ?>
+                                <?php if ($f['cedula_url']): ?><a class="text-inventory hover:underline" data-visor="<?= str_ends_with(strtolower($f['cedula_url']), '.pdf') ? 'pdf' : 'imagen' ?>" data-titulo="Cédula — <?= Form::e($f['nombre']) ?>" href="<?= $baseUrl ?>solicitudes/casillero/<?= (int) $f['id'] ?>/archivo/cedula"><i class="fas fa-id-card mr-1"></i>Cédula</a><?php endif; ?>
+                                <?php if ($f['pdf_url']): ?><a class="text-inventory hover:underline" data-visor="pdf" data-titulo="Solicitud <?= Form::e($f['codigo']) ?>" href="<?= $baseUrl ?>solicitudes/casillero/<?= (int) $f['id'] ?>/archivo/pdf"><i class="fas fa-file-pdf mr-1"></i>PDF</a><?php endif; ?>
                             </div>
                         </td>
                         <td class="px-6 py-4 text-center">
@@ -67,3 +67,4 @@ $color = ['aprobada' => 'bg-green-100 text-green-800', 'rechazada' => 'bg-red-10
         <?php include __DIR__ . '/../includes/pagination.php'; ?>
     </div>
 </div>
+<?php include __DIR__ . '/../includes/visor_modal.php'; ?>

@@ -22,11 +22,11 @@ $id = (int) $solicitud['id'];
         <?php $enlace = $baseUrl . 'solicitudes/casillero/' . $id . '/archivo/'; ?>
         <?php if (!$adjuntos): ?><p class="text-sm text-gray-500">La solicitud no tiene archivos.</p><?php endif; ?>
         <div class="flex flex-wrap gap-3">
-            <?php if (isset($adjuntos['cedula'])): ?><a target="_blank" href="<?= $enlace ?>cedula" class="px-3 py-2 text-sm rounded-md border border-gray-300 text-inventory hover:bg-gray-100"><i class="fas fa-id-card mr-1"></i>Abrir cédula</a><?php endif; ?>
-            <?php if (isset($adjuntos['pdf'])): ?><a target="_blank" href="<?= $enlace ?>pdf" class="px-3 py-2 text-sm rounded-md border border-gray-300 text-inventory hover:bg-gray-100"><i class="fas fa-file-pdf mr-1"></i>Abrir solicitud (PDF)</a><?php endif; ?>
+            <?php if (isset($adjuntos['cedula'])): ?><a data-visor="<?= str_ends_with(strtolower($adjuntos['cedula']), '.pdf') ? 'pdf' : 'imagen' ?>" data-titulo="Cédula — <?= Form::e($solicitud['nombre']) ?>" href="<?= $enlace ?>cedula" class="px-3 py-2 text-sm rounded-md border border-gray-300 text-inventory hover:bg-gray-100"><i class="fas fa-id-card mr-1"></i>Abrir cédula</a><?php endif; ?>
+            <?php if (isset($adjuntos['pdf'])): ?><a data-visor="pdf" data-titulo="Solicitud <?= Form::e($solicitud['codigo']) ?>" href="<?= $enlace ?>pdf" class="px-3 py-2 text-sm rounded-md border border-gray-300 text-inventory hover:bg-gray-100"><i class="fas fa-file-pdf mr-1"></i>Abrir solicitud (PDF)</a><?php endif; ?>
         </div>
         <?php if (isset($adjuntos['cedula']) && preg_match('/\.(jpe?g|png)$/i', $adjuntos['cedula'])): ?>
-        <img src="<?= $enlace ?>cedula" alt="Cédula enviada" class="mt-3 max-w-full max-h-96 rounded-md border border-gray-200">
+        <a data-visor="imagen" data-titulo="Cédula — <?= Form::e($solicitud['nombre']) ?>" href="<?= $enlace ?>cedula" class="inline-block cursor-zoom-in"><img src="<?= $enlace ?>cedula" alt="Cédula enviada" class="mt-3 max-w-full max-h-96 rounded-md border border-gray-200"></a>
         <?php endif; ?>
     </div>
 
@@ -74,3 +74,4 @@ $id = (int) $solicitud['id'];
     <a href="<?= $baseUrl ?>solicitudes/casillero" class="text-sm text-inventory hover:underline">&larr; Volver a las solicitudes</a>
     <?php endif; ?>
 </div>
+<?php include __DIR__ . '/../includes/visor_modal.php'; ?>
