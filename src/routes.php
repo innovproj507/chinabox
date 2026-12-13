@@ -49,6 +49,36 @@ $router->get('/servicios/{id}/editar', 'ServicioController', 'editar');
 $router->post('/servicios/{id}/editar', 'ServicioController', 'editar');
 $router->post('/servicios/{id}/eliminar', 'ServicioController', 'eliminar');
 
+// Paquetes
+$router->get('/paquetes', 'PaqueteController', 'lista');
+$router->get('/paquetes/crear', 'PaqueteController', 'crear');
+$router->post('/paquetes/crear', 'PaqueteController', 'crear');
+$router->get('/paquetes/{id}', 'PaqueteController', 'detalle');
+$router->get('/paquetes/{id}/editar', 'PaqueteController', 'editar');
+$router->post('/paquetes/{id}/editar', 'PaqueteController', 'editar');
+$router->post('/paquetes/{id}/estado', 'PaqueteController', 'estado');
+
+// Tarifas
+$router->get('/tarifas', 'TarifaController', 'lista');
+$router->get('/tarifas/crear', 'TarifaController', 'crear');
+$router->post('/tarifas/crear', 'TarifaController', 'crear');
+$router->get('/tarifas/{id}/editar', 'TarifaController', 'editar');
+$router->post('/tarifas/{id}/editar', 'TarifaController', 'editar');
+
+// Sucursales
+$router->get('/sucursales', 'SucursalController', 'lista');
+$router->get('/sucursales/crear', 'SucursalController', 'crear');
+$router->post('/sucursales/crear', 'SucursalController', 'crear');
+$router->get('/sucursales/{id}/editar', 'SucursalController', 'editar');
+$router->post('/sucursales/{id}/editar', 'SucursalController', 'editar');
+
+// Solicitudes recibidas desde la web (solo consulta)
+$router->get('/solicitudes/casillero', 'SolicitudController', 'casilleros');
+$router->get('/solicitudes/cotizaciones', 'SolicitudController', 'cotizaciones');
+$router->get('/solicitudes/casillero/{id}', 'SolicitudController', 'revisar');
+$router->post('/solicitudes/casillero/{id}', 'SolicitudController', 'revisar');
+$router->post('/solicitudes/casillero/{id}/resolver', 'SolicitudController', 'resolver');
+
 // Configuracion
 $router->get('/configuracion', 'ConfiguracionController', 'sistema');
 $router->post('/configuracion', 'ConfiguracionController', 'sistema');

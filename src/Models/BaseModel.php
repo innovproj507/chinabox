@@ -72,6 +72,13 @@ abstract class BaseModel {
         return $stmt->execute(['id' => $id]);
     }
     
+    /** Página de resultados. $orderBy siempre viene del código, nunca del usuario. */
+    public function pagina(string $orderBy, int $limit, int $offset): array {
+        $limit = max(0, $limit);
+        $offset = max(0, $offset);
+        return $this->db->query("SELECT * FROM {$this->table} ORDER BY {$orderBy} LIMIT {$limit} OFFSET {$offset}")->fetchAll();
+    }
+
     public function count(): int {
         $stmt = $this->db->query("SELECT COUNT(*) FROM {$this->table}");
         return (int) $stmt->fetchColumn();
